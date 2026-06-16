@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hout-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # set this value in the Render dashboard (never commit it)
+      - key: NODE_VERSION
+        value: 20.11.1
